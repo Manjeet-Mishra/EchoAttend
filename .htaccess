@@ -1,0 +1,19 @@
+<IfModule mode_rewrite.c>
+Options +FollowSymLinks
+RewriteEngine On
+
+RewriteCond %{REQUEST_URI} !^/public/
+
+RewriteCon %{REQUEST_FILENAME} !-d
+RewriteCon %{REQUEST_FILENAME} !-f
+
+RewriteRule ^(.*)$ /public/$1
+RewriteRule ^(/)?$ public/index.php [L]
+
+ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+</IfModule>
